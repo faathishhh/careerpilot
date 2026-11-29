@@ -1,44 +1,71 @@
-import { ArrowRight, Sparkles, Target, TrendingUp } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import {
+    ArrowRight,
+    Sparkles,
+    Target,
+    TrendingUp,
+} from "lucide-react";
+
+import API from "../../api/axios";
 
 const WelcomeBanner = () => {
-    return (
-        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 p-8 text-white shadow-lg shadow-indigo-100">
+    const [userName, setUserName] = useState("");
 
-            {/* Background Decoration */}
-            <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl"></div>
-            <div className="absolute -bottom-24 right-40 h-56 w-56 rounded-full bg-violet-300/20 blur-3xl"></div>
+    useEffect(() => {
+        const fetchUser = async () => {
+            try {
+                const response = await API.get("/me");
+
+                const user = response.data.user || response.data;
+
+                setUserName(user.name || "User");
+            } catch (error) {
+                console.error("Failed to fetch user:", error);
+            }
+        };
+
+        fetchUser();
+    }, []);
+
+    return (
+        <section className="relative overflow-hidden rounded-3xl bg-brand-navy p-8 text-white shadow-xl shadow-slate-200 lg:p-10">
+
+            <div className="absolute -right-20 -top-32 h-80 w-80 rounded-full bg-brand-teal/20 blur-[100px]" />
+            <div className="absolute -bottom-32 right-1/3 h-64 w-64 rounded-full bg-brand-sky/10 blur-[100px]" />
 
             <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
 
-                {/* Left Content */}
                 <div className="max-w-xl">
 
-                    <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold backdrop-blur-sm">
+                    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-teal/30 bg-brand-teal/10 px-3 py-2 text-xs font-semibold tracking-wide text-brand-teal">
                         <Sparkles size={14} />
                         YOUR CAREER JOURNEY STARTS HERE
                     </div>
 
-                    <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                        Build Your Future.
+                    <h2 className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
+                        Welcome back{userName ? `, ${userName}` : ""}! 👋
                         <br />
-                        One Step at a Time.
+
+                        <span className="text-brand-teal">
+                            Build Your Future.
+                        </span>
                     </h2>
 
-                    <p className="mt-4 max-w-lg text-sm leading-6 text-indigo-100 sm:text-base">
+                    <p className="mt-4 max-w-lg text-sm leading-7 text-slate-300 sm:text-base">
                         Track your applications, improve your resume, and
                         prepare for interviews with your AI-powered career
                         companion.
                     </p>
 
-                    {/* Action Buttons */}
                     <div className="mt-7 flex flex-wrap gap-3">
 
-                        <button className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50">
+                        <button className="inline-flex items-center gap-2 rounded-xl bg-brand-teal px-5 py-3 text-sm font-bold text-brand-navy transition hover:-translate-y-1 hover:bg-teal-300">
                             Explore Jobs
                             <ArrowRight size={17} />
                         </button>
 
-                        <button className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20">
+                        <button className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
                             <Target size={17} />
                             Check Career Progress
                         </button>
@@ -46,23 +73,22 @@ const WelcomeBanner = () => {
                     </div>
                 </div>
 
-                {/* Right Content */}
-                <div className="flex min-w-52 items-center gap-4 rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-md">
+                <div className="flex min-w-52 items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl">
 
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-teal/15 text-brand-teal">
                         <TrendingUp size={26} />
                     </div>
 
                     <div>
-                        <p className="text-sm text-indigo-100">
+                        <p className="text-sm text-slate-400">
                             Your career potential
                         </p>
 
-                        <h3 className="mt-1 text-2xl font-bold">
+                        <h3 className="mt-1 font-heading text-2xl font-bold">
                             Unlimited
                         </h3>
 
-                        <p className="mt-1 text-xs text-indigo-100">
+                        <p className="mt-1 text-xs text-brand-teal">
                             Keep moving forward!
                         </p>
                     </div>

@@ -1,1 +1,77 @@
+/* Google Font */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* Tailwind CSS */
 @import "tailwindcss";
+
+/* CareerPilot Design System */
+@theme {
+    /* Brand Colors */
+    --color-brand-navy: #0b1220;
+    --color-brand-teal: #14b8a6;
+    --color-brand-sky: #38bdf8;
+
+    /* Background Colors */
+    --color-brand-background: #f8fafc;
+    --color-brand-white: #ffffff;
+
+    /* Text Colors */
+    --color-brand-text: #0f172a;
+    --color-brand-muted: #64748b;
+
+    /* Border Color */
+    --color-brand-border: #e2e8f0;
+
+    /* Font Families */
+    --font-heading: "Manrope", sans-serif;
+    --font-sans: "DM Sans", sans-serif;
+}
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Manrope", sans-serif;
+}
+
+/* Text Selection */
+::selection {
+    background-color: #14b8a6;
+    color: #ffffff;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    display: block;
+}
